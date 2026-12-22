@@ -31,9 +31,9 @@ int main(void){
     for (int i=0;i<BLINK_CYCLES;i++){
       gpio_toggle(LED_PIN);
       if((sim_out & GPIO_PIN_MASK(LED_PIN))!=0){
-        printf("Ciclo %d: ON, i\n");
+        printf("Ciclo %d: ON\n", i);
       }else{
-        printf("Ciclo %d: OFF, i\n");
+        printf("Ciclo %d: OFF\n", i);
       }
       #ifdef _WIN32
         Sleep(BLINK_DELAY_MS);
