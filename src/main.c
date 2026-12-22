@@ -7,12 +7,17 @@
   #include <util/delay.h>
 #else
   #include <stdio.h>
-  #include <windows.h>
+  #ifdef _WIN32
+    #include <windows.h> //Sleep(ms)
+  #else
+    #include <unistd.h> //usleep(us)
+  #endif
 #endif
 
 #define LED_PIN 4 //pino 28 no atmega32u4 (PB4)
 #define BLINK_DELAY_MS 1000 //delay de 1 segundo
 #define BLINK_CYCLES 10
+#define USEC_PER_MS 100
 
 int main(void){
   gpio_init(LED_PIN, GPIO_MODE_OUT);//inicia o pino 28
@@ -30,7 +35,11 @@ int main(void){
       }else{
         printf("Ciclo %d: OFF, i\n");
       }
-      Sleep(BLINK_DELAY_MS);
+      #ifdef _WIN32
+        Sleep(BLINK_DELAY_MS);
+      #else
+        usleep(BLINK_DELAY_MS * USEC_PER_MS);
+      #endif
     }
     return 0;
   #endif
