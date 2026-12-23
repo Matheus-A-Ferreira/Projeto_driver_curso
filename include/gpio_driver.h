@@ -2,35 +2,32 @@
   #define GPIO_DRIVER_H
 
   #include <stdint.h>
-  #ifdef __AVR__ 
 
   typedef struct{
     volatile uint8_t port_in;
     volatile uint8_t port_dir;
     volatile uint8_t port_out;
   }gpio_port_t;
+typedef struct{
+    gpio_port_t *port;
+    uint8_t bit;
+  } gpio_pin_t;
+  
+  #ifdef __AVR__ 
+    /*#define GPIO_DIR_REG  (*(volatile uint8_t *)0x24)
+    #define GPIO_IN_REG (*(volatile uint8_t*) 0x23)
+    #define GPIO_OUT_REG (*(volatile uint8_t*) 0x25)*/
+    #define GPIO_PORT_B ((gpio_port_t *)0x23)
 
-  /*#define GPIO_DIR_REG  (*(volatile uint8_t *)0x24)
-  #define GPIO_IN_REG (*(volatile uint8_t*) 0x23)
-  #define GPIO_OUT_REG (*(volatile uint8_t*) 0x25)*/
-  #define GPIO_PORT_B ((gpio_port_t *)0x23)
-
-
-
-    
   #else            /* compilando no PC */
-    extern volatile uint8_t sim_dir;
-    #define GPIO_DIR_REG  (sim_dir)
-    
-    extern volatile uint8_t sim_in;
-    #define GPIO_IN_REG  (sim_in)
-    
-    extern volatile uint8_t sim_out;
-    #define GPIO_OUT_REG (sim_out)
+    extern gpio_port_t sim_port_b;
+    #define GPIO_PORT_B  (&sim_port_b)
+
   #endif
 
   //Macro da máscara
   #define GPIO_PIN_MASK(pin) ((uint8_t)(1<<(pin)))
+  //#define GPIO_PB4 ((gpio_pin_t){GPIO_PORT_B, 4})
 
   //nível
   typedef enum{
@@ -45,14 +42,14 @@
   } gpio_mode_t;
 
   //inicia o pino definindo se é entrada ou saída
-  void gpio_init(uint8_t gpio_pin, gpio_mode_t mode);
+  void gpio_init(gpio_pin_t gpio_pin, gpio_mode_t mode);
 
   //define se um pino de saída está em high ou low
-  void gpio_write(uint8_t gpio_pin, gpio_level_t level);
+  void gpio_write(gpio_pin_t gpio_pin, gpio_level_t level);
 
   //inverte o nível de um pino
-  void gpio_toggle(uint8_t gpio_pin);
+  void gpio_toggle(gpio_pin_t gpio_pin);
 
   //lê um pino
-  gpio_level_t gpio_read(uint8_t gpio_pin);
+  gpio_level_t gpio_read(gpio_pin_t gpio_pin);
 #endif
