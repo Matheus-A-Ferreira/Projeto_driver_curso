@@ -14,7 +14,7 @@
   #endif
 #endif
 
-#define LED_PIN 4 //pino 28 no atmega32u4 (PB4)
+#define LED_PIN GPIO_PIN(GPIO_PORT_B, 4) //pino 28 no atmega32u4 (PB4)
 #define BLINK_DELAY_MS 1000 //delay de 1 segundo
 #define BLINK_CYCLES 10
 #define USEC_PER_MS 100

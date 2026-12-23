@@ -27,7 +27,7 @@ typedef struct{
 
   //Macro da máscara
   #define GPIO_PIN_MASK(pin) ((uint8_t)(1<<(pin)))
-  //#define GPIO_PB4 ((gpio_pin_t){GPIO_PORT_B, 4})
+  #define GPIO_PIN(port, bit) ((gpio_pin_t){(port), (bit)})
 
   //nível
   typedef enum{
