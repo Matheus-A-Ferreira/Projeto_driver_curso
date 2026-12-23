@@ -3,9 +3,19 @@
 
   #include <stdint.h>
   #ifdef __AVR__ 
-    #define GPIO_DIR_REG  (*(volatile uint8_t *)0x24)
-    #define GPIO_IN_REG (*(volatile uint8_t*) 0x23)
-    #define GPIO_OUT_REG (*(volatile uint8_t*) 0x25)
+
+  typedef struct{
+    volatile uint8_t port_in;
+    volatile uint8_t port_dir;
+    volatile uint8_t port_out;
+  }gpio_port_t;
+
+  /*#define GPIO_DIR_REG  (*(volatile uint8_t *)0x24)
+  #define GPIO_IN_REG (*(volatile uint8_t*) 0x23)
+  #define GPIO_OUT_REG (*(volatile uint8_t*) 0x25)*/
+  #define GPIO_PORT_B ((gpio_port_t *)0x23)
+
+
 
     
   #else            /* compilando no PC */
