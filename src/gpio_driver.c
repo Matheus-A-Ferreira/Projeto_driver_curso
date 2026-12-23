@@ -18,19 +18,19 @@ void gpio_init(gpio_pin_t gpio_pin, gpio_mode_t mode){
 
 void gpio_write(gpio_pin_t gpio_pin, gpio_level_t level){
     if(level == GPIO_HIGH){//se nível foi alto (1)
-        GPIO_OUT_REG |= GPIO_PIN_MASK(gpio_pin);//liga o bit
+        gpio_pin.port->port_out |= GPIO_PIN_MASK(gpio_pin.bit);//liga o bit
     }else{//se for baixo (0)
-        GPIO_OUT_REG &= ~GPIO_PIN_MASK(gpio_pin);//zera o bit
+        gpio_pin.port->port_out &= ~GPIO_PIN_MASK(gpio_pin.bit);//zera o bit
     }
 }
 
 void gpio_toggle(gpio_pin_t gpio_pin){
     //inverte o bit
-    GPIO_OUT_REG ^= GPIO_PIN_MASK(gpio_pin);
+    gpio_pin.port->port_out ^= GPIO_PIN_MASK(gpio_pin.bit);
 }
 
 gpio_level_t gpio_read(gpio_pin_t gpio_pin){
-    if((GPIO_IN_REG & GPIO_PIN_MASK(gpio_pin)) !=0){//se registrador e máscara não forem 0
+    if((gpio_pin.port->port_in & GPIO_PIN_MASK(gpio_pin.bit)) !=0){//se registrador e máscara não forem 0
         return GPIO_HIGH;//retorna alto (1)
     }else{//se forem 0
         return GPIO_LOW; //retorna baixo (0)
